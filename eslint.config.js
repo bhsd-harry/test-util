@@ -1,6 +1,6 @@
-import {jsDoc, node, extend} from '@bhsd/code-standard';
+import {jsDoc, node, extend, getOxlintConfig} from '@bhsd/code-standard';
 
-const config = extend(
+const config = getOxlintConfig(extend(
 	'module',
 	jsDoc,
 	...node,
@@ -13,6 +13,6 @@ const config = extend(
 			'n/hashbang': 0,
 		},
 	},
-);
+));
 
 export default config;

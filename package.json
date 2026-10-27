@@ -18,17 +18,16 @@
 	"types": "./dist/index.d.ts",
 	"exports": {
 		".": "./dist/index.js",
-		"./color": "./dist/color.js",
-		"./mocha": "./dist/mocha.js",
-		"./parser": "./dist/parser.js"
+		"./*": "./dist/*.js"
 	},
 	"type": "module",
 	"scripts": {
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
 		"prepublishOnly": "npm run build",
 		"build": "tsc && node build.cjs",
-		"lint:ts": "tsc --noEmit && eslint --cache .",
+		"lint:ts": "tsc --noEmit && oxlint && eslint --cache .",
 		"lint": "npm run lint:ts",
+		"migrate": "oxlint-migrate",
 		"test": "echo 'This package has no tests.'"
 	},
 	"peerDependencies": {
@@ -45,13 +44,15 @@
 		"@types/mocha": "^10.0.10"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.0.0",
+		"@bhsd/code-standard": "^5.1.0",
+		"@oxlint/migrate": "^1.89.0",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.13.0",
+		"eslint": "^10.14.0",
+		"oxlint": "^1.89.0",
 		"typescript": "^6.0.3",
 		"wikiparser-node": "^1.48.1"
 	},
 	"engines": {
-		"node": "^20.19.0 || ^22.13.0 || >=24.11.0"
+		"node": "^22.13.0 || >=24.11.0"
 	}
 }

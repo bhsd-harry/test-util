@@ -50,7 +50,7 @@ export const mochaTest = (results: unknown, parse: (wikitext: string) => string,
 			after(() => {
 				fs.writeFileSync(
 					'test/parserTests.json',
-					`${JSON.stringify(copy, null, '\t')}\n`,
+					JSON.stringify(copy, null, '\t'),
 				);
 			});
 		}

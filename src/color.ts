@@ -1,4 +1,5 @@
-/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/class-methods-use-this */
+/* eslint-disable jsdoc/require-jsdoc */
+/* oxlint-disable @typescript-eslint/class-methods-use-this */
 import {rgba} from '@bhsd/common/color';
 
 class OffscreenCanvasRenderingContext {
@@ -28,7 +29,7 @@ class OffscreenCanvasRenderingContext {
 	}
 }
 
-class OffscreenCanvas { // eslint-disable-line @typescript-eslint/no-shadow
+class OffscreenCanvas {
 	getContext(): OffscreenCanvasRenderingContext {
 		return new OffscreenCanvasRenderingContext();
 	}

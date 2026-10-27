@@ -136,7 +136,7 @@ const rewrite = (line: string): void => {
 										break;
 									}
 									paths.push(entry.name);
-									({parentId} = entry); // eslint-disable-line no-param-reassign
+									({parentId} = entry); // oxlint-disable-line no-param-reassign
 								}
 								failures.push({
 									paths,
