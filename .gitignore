@@ -2,4 +2,5 @@
 /package-lock.json
 /parserTests.json
 dist/
-.eslintcache
+/.eslintcache
+/.coderabbit.yaml

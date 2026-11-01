@@ -46,6 +46,14 @@ export const apis: [string, string][] = [
 
 let c: Record<string, string> | undefined;
 
+const getEmail = (): string => {
+	try {
+		return execSync('git config user.email', {encoding: 'utf8'}).trim();
+	} catch (e) {
+		throw new Error('请先配置git邮箱！', {cause: e});
+	}
+};
+
 /**
  * 获取最近更改的页面源代码
  * @param url api.php网址
@@ -54,6 +62,7 @@ let c: Record<string, string> | undefined;
  * @param opt.grclimit 页面数上限
  * @param opt.grcnamespace 命名空间
  * @param opt.contentmodel 内容模型
+ * @param email 邮箱地址
  */
 export const getPages = async (
 	url: string,
@@ -63,6 +72,7 @@ export const getPages = async (
 		grcnamespace = site === 'MediaWiki' ? '0|10|12|100|102|104|106' : '0|10',
 		contentmodel = 'wikitext',
 	}: ApiOptions,
+	email = getEmail(),
 ): Promise<SimplePage[]> => {
 	const qs = {
 			action: 'query',
@@ -81,7 +91,7 @@ export const getPages = async (
 		response: MediaWikiResponse = await (await fetch(`${url}?${String(new URLSearchParams(qs))}`, {
 			headers: {
 				'User-Agent': `@bhsd/test-util/${$VERSION} (https://www.npmjs.com/package/@bhsd/test-util; ${
-					execSync('git config user.email', {encoding: 'utf8'}).trim()
+					email
 				}) Node.js/${process.version}`,
 			},
 		})).json();
@@ -113,7 +123,8 @@ export const execute = async (
 	opt?: Omit<ApiOptions, 'site'>,
 	sites = apis,
 ): Promise<void> => {
-	const failures = new Map<string, number>();
+	const failures = new Map<string, number>(),
+		email = getEmail();
 	for (const [site, url] of sites) {
 		console.log(`开始检查${site}：`);
 		let worst: {title: string, duration: number} | undefined;
@@ -122,7 +133,7 @@ export const execute = async (
 			let failed = 0,
 				i = 0;
 			for (let j = 0; j < 10; j++) {
-				for (const {content, title} of await getPages(`${url}/api.php`, {...opt, site})) {
+				for (const {content, title} of await getPages(`${url}/api.php`, {...opt, site}, email)) {
 					refreshStdout(`${++i} ${title}`);
 					try {
 						const start = performance.now();
@@ -159,6 +170,7 @@ export const execute = async (
 
 export const updateBadge = (): void => {
 	let pct: number;
+	fs.mkdirSync('coverage', {recursive: true});
 	if (fs.existsSync('coverage/coverage.json')) {
 		pct = (JSON.parse(
 			fs.readFileSync('coverage/coverage.json', 'utf8'),
@@ -193,7 +205,7 @@ export const findUncoveredBlocks = (input: string, output: string, file: string,
 	if (!coverage) {
 		throw new RangeError(`未找到文件 ${filePath} 的覆盖率数据！`);
 	}
-	const uncovered = coverage.lines.filter(({count}) => count === 0).map(({line}) => line),
+	const uncovered = [...coverage.lines.filter(({count}) => count === 0).map(({line}) => line), Infinity],
 		uncoveredBlocks: string[] = [];
 	for (let i = 0, j = 0, start = uncovered[0]!; i < uncovered.length; i++) {
 		const line = uncovered[i]!,
