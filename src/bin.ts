@@ -43,9 +43,11 @@ const greenBold = (str: string[]): string => str.map(s => `${styleText(['green',
 const isTrace = (line: string): boolean => line.trimStart().startsWith('at ');
 
 const rewrite = (line: string): void => {
-	readline.clearLine(process.stdout, 0);
-	readline.cursorTo(process.stdout, 0);
-	process.stdout.write(line);
+	if (process.stdout.isTTY) {
+		readline.clearLine(process.stdout, 0);
+		readline.cursorTo(process.stdout, 0);
+		process.stdout.write(line);
+	}
 };
 
 (async () => {

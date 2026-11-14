@@ -1,6 +1,5 @@
 import fs from 'fs';
-import {execSync} from 'child_process';
-import {refreshStdout, red} from '@bhsd/nodejs';
+import {refreshStdout, red, getEmail} from '@bhsd/nodejs';
 import type {EventData} from 'node:test';
 
 declare const $VERSION: string;
@@ -45,14 +44,6 @@ export const apis: [string, string][] = [
 ];
 
 let c: Record<string, string> | undefined;
-
-const getEmail = (): string => {
-	try {
-		return execSync('git config user.email', {encoding: 'utf8'}).trim();
-	} catch (e) {
-		throw new Error('请先配置git邮箱！', {cause: e});
-	}
-};
 
 /**
  * 获取最近更改的页面源代码
