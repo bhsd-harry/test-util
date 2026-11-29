@@ -11,11 +11,20 @@ export interface Test {
 }
 declare type TestResult = Pick<Test, 'desc' | 'wikitext' | 'parsed'>;
 
+const entities = {'<': 'lt', '>': 'gt', '&': 'amp'};
+
+export const esc = (s: string): string =>
+	s.replaceAll(/[<>&]/gu, m => `&${entities[m as '<' | '>' | '&']};`);
+
 export const split = (str?: string): string[] | undefined =>
 	str?.split(/(?<=<\/[^>]*>)(?!$)|(?<!^)(?=<(?!\/))/u);
 
-export const mochaTest = (results: unknown, parse: (wikitext: string) => string, beforeFn?: Func | AsyncFunc): void => {
-	void describe('Parser tests', () => {
+export const mochaTest = (
+	results: unknown,
+	parse: ((wikitext: string) => string) & {parserName?: string},
+	beforeFn?: Func | AsyncFunc,
+): void => {
+	void describe(`${parse.parserName ?? 'Parser'} tests`, () => {
 		const copy = [...tests] as Test[];
 		if (process.argv[2] === 'skip') {
 			prepare(copy.filter(({wikitext}) => wikitext).length);
