@@ -21,12 +21,17 @@
 		"./*": "./dist/*.js"
 	},
 	"type": "module",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/bhsd-harry/test-util.git"
+	},
 	"scripts": {
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
 		"prepublishOnly": "npm run build",
 		"build": "tsc && node build.cjs",
 		"lint:ts": "tsc --noEmit && oxlint && eslint --cache .",
-		"lint": "npm run lint:ts",
+		"lint:md": "myMarkdownlint",
+		"lint": "npm run lint:ts && npm run lint:md",
 		"migrate": "oxlint-migrate",
 		"test": "echo 'This package has no tests.'"
 	},
@@ -40,17 +45,17 @@
 	},
 	"dependencies": {
 		"@bhsd/common": "^4.2.0",
-		"@bhsd/nodejs": "^1.4.0",
+		"@bhsd/nodejs": "^1.4.1",
 		"@types/mocha": "^10.0.10"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.0",
-		"@oxlint/migrate": "^1.94.0",
+		"@bhsd/code-standard": "^5.2.1",
+		"@oxlint/migrate": "^1.95.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.16.0",
-		"oxlint": "^1.94.0",
+		"oxlint": "^1.95.0",
 		"typescript": "^6.0.3",
-		"wikiparser-node": "^2.2.1"
+		"wikiparser-node": "^2.2.2"
 	},
 	"engines": {
 		"node": "^22.13.0 || >=24.11.0"
