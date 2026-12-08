@@ -1,6 +1,6 @@
 {
 	"name": "@bhsd/test-util",
-	"version": "3.4.0",
+	"version": "3.4.1",
 	"homepage": "https://github.com/bhsd-harry/test-util#readme",
 	"bugs": {
 		"url": "https://github.com/bhsd-harry/test-util/issues"
@@ -44,16 +44,15 @@
 		}
 	},
 	"dependencies": {
-		"@bhsd/common": "^4.2.0",
+		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.4.1",
 		"@types/mocha": "^10.0.10"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.1",
-		"@oxlint/migrate": "^1.95.0",
+		"@bhsd/code-standard": "^5.3.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.16.0",
-		"oxlint": "^1.95.0",
+		"oxlint": "^1.96.0",
 		"typescript": "^6.0.3",
 		"wikiparser-node": "^2.2.2"
 	},

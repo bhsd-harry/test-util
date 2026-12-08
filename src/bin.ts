@@ -130,7 +130,7 @@ const rewrite = (line: string): void => {
 							nesting,
 						}: EventData.TestComplete & {parentId?: number}) => {
 							const isAbort = error?.name === 'AbortError';
-							if (isAbort || error?.cause instanceof Error) {
+							if (isAbort || error && type === 'test') {
 								const paths = [name];
 								while (parentId !== undefined) {
 									const entry = registry.get(`${file}-${parentId}`);
@@ -142,7 +142,7 @@ const rewrite = (line: string): void => {
 								}
 								failures.push({
 									paths,
-									error: isAbort ? error : error.cause as Error,
+									error: !isAbort && error.cause instanceof Error ? error.cause : error,
 								});
 							}
 							if (type === 'test') {
